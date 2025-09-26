@@ -1,0 +1,842 @@
+heladería dulce nieve 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Momento - Los Mejores Helados a Domicilio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, #ff6b8a, #4ecdc4);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #fad0c4);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: white;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff4757, #ff6b8a);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(255,71,87,0.4);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,71,87,0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Secciones principales */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ff6b8a, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Sobre Nosotros */
+        .about {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            max-width: 100%;
+            border-radius: 0;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .about h2 {
+            color: white;
+            -webkit-text-fill-color: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Sabores */
+        .sabores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .sabor-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,107,138,0.1);
+            overflow: hidden;
+        }
+
+        .sabor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .sabor-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sabor-content {
+            padding: 1.5rem;
+        }
+
+        .sabor-card h3 {
+            color: #ff6b8a;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Entrega */
+        .entrega {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            margin: 0;
+            max-width: 100%;
+        }
+
+        .entrega-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .entrega-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: scale(1.05);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonios */
+        .testimonios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonio {
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            border-left: 4px solid #ff6b8a;
+        }
+
+        .testimonio::before {
+            content: '"';
+            font-size: 4rem;
+            color: #ff6b8a;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .cliente {
+            font-weight: bold;
+            color: #4ecdc4;
+            margin-top: 1rem;
+        }
+
+        /* Promociones */
+        .promociones {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        .promociones-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .promociones h2 {
+            color: white;
+            -webkit-text-fill-color: white;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .promo-card {
+            background: rgba(255,255,255,0.15);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .promo-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #4ecdc4;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #4ecdc4;
+        }
+
+        /* Navegación móvil */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 2px 0;
+            transition: 0.3s;
+        }
+
+        /* Menú móvil activo */
+        .nav-links.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b8a, #4ecdc4);
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        .nav-links.active li {
+            margin: 1rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animaciones adicionales */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 10px #999;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🍦 Dulce Momento</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#sabores">Sabores</a></li>
+                <li><a href="#entrega">Entrega</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#promociones">Promociones</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>¡Los Mejores Helados Directo a tu Casa!</h1>
+            <p>Disfruta de nuestros deliciosos helados artesanales con entrega rápida y segura. Más de 20 sabores únicos te esperan para endulzar tu día.</p>
+            <a href="#sabores" class="cta-button">Ver Nuestros Sabores</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="about section">
+        <div class="about-content">
+            <h2>Sobre Dulce Momento</h2>
+            <div class="about-grid">
+                <div class="about-card fade-in">
+                    <h3>🏠 Historia Familiar</h3>
+                    <p>Somos una heladería familiar con más de 15 años de experiencia creando momentos dulces. Nuestra receta secreta se ha transmitido por tres generaciones, combinando tradición con innovación para ofrecerte los mejores helados de la ciudad.</p>
+                </div>
+                <div class="about-card fade-in">
+                    <h3>🌱 Ingredientes Naturales</h3>
+                    <p>Utilizamos solo los mejores ingredientes naturales y frescos. Trabajamos con productores locales para garantizar la calidad y frescura de cada componente. Sin conservantes artificiales, solo sabor auténtico en cada cucharada.</p>
+                </div>
+                <div class="about-card fade-in">
+                    <h3>🚀 Innovación Constante</h3>
+                    <p>Nos reinventamos constantemente, creando nuevos sabores y combinaciones únicas. Escuchamos a nuestros clientes y convertimos sus ideas en deliciosas realidades heladas que sorprenden y deleitan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sabores -->
+    <section id="sabores" class="section">
+        <h2>Nuestros Deliciosos Sabores</h2>
+        <div class="sabores-grid">
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen1.jpg" alt="Helado de Fresa Artesanal" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🍓 Fresa Artesanal</h3>
+                    <p>Cremoso helado de fresa natural con trozos de fruta fresca. Elaborado con fresas seleccionadas de temporada para un sabor intenso y auténtico que despierta todos tus sentidos.</p>
+                </div>
+            </div>
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen2.jpg" alt="Helado de Chocolate Belga" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🍫 Chocolate Belga</h3>
+                    <p>Intenso sabor a chocolate elaborado con cacao belga premium. Una experiencia rica y sedosa que satisface a los amantes del chocolate más exigentes. Irresistiblemente cremoso.</p>
+                </div>
+            </div>
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen3.jpg" alt="Helado de Mango Tropical" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🥭 Mango Tropical</h3>
+                    <p>Refrescante helado de mango con pulpa natural de la fruta. Un viaje tropical en cada cucharada, perfecto para los días calurosos. Dulce, cremoso y lleno de vitaminas.</p>
+                </div>
+            </div>
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen4.jpg" alt="Helado de Vainilla Bourbon" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🍦 Vainilla Bourbon</h3>
+                    <p>Clásico helado de vainilla con esencia de Madagascar. Suave, elegante y versátil. La base perfecta para acompañar postres o disfrutar solo. Un clásico que nunca pasa de moda.</p>
+                </div>
+            </div>
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen5.jpg" alt="Helado de Coco Caribeño" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🥥 Coco Caribeño</h3>
+                    <p>Exótico sabor a coco con ralladura natural. Cremoso y refrescante, te transporta a las playas del Caribe. Elaborado con coco fresco para un sabor auténtico y tropical.</p>
+                </div>
+            </div>
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen6.jpg" alt="Helado de Dulce de Leche Premium" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🍯 Dulce de Leche Premium</h3>
+                    <p>Tradicional dulce de leche casero convertido en helado. Cremoso, dulce y con ese sabor hogareño que tanto amamos. Preparado con leche fresca y mucho amor.</p>
+                </div>
+            </div>
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen7.jpg" alt="Helado de Frutos Rojos con Chocolate" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🍓🍫 Frutos Rojos con Chocolate</h3>
+                    <p>Deliciosa combinación de frutos rojos naturales con trozos de chocolate negro. Una sinfonía de sabores que equilibra la acidez de las frutas con la intensidad del chocolate.</p>
+                </div>
+            </div>
+            <div class="sabor-card fade-in">
+                <img src="imagenes/imagen8.jpg" alt="Helado de Pistacho Siciliano" class="sabor-img">
+                <div class="sabor-content">
+                    <h3>🥜 Pistacho Siciliano</h3>
+                    <p>Exclusivo helado de pistacho con frutos secos importados de Sicilia. Sabor sofisticado y textura cremosa con pequeños trozos de pistacho que añaden el toque perfecto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entrega -->
+    <section id="entrega" class="entrega section">
+        <div class="entrega-content">
+            <h2>Servicio de Entrega a Domicilio</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 3rem;">Llevamos nuestros helados frescos directamente a tu puerta con un servicio rápido, seguro y confiable.</p>
+            
+            <div class="entrega-info">
+                <div class="info-card fade-in">
+                    <div class="info-icon">⏰</div>
+                    <h3>Tiempo de Entrega</h3>
+                    <p><strong>20-35 minutos</strong> en promedio</p>
+                    <p>Horario de servicio: 10:00 AM - 10:00 PM</p>
+                    <p>Los fines de semana hasta las 11:00 PM</p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">📍</div>
+                    <h3>Zonas de Cobertura</h3>
+                    <p><strong>Radio de 8 km</strong> desde nuestro local</p>
+                    <ul style="text-align: left; margin-top: 1rem;">
+                        <li>Centro de la ciudad</li>
+                        <li>Barrios residenciales</li>
+                        <li>Zona universitaria</li>
+                        <li>Centros comerciales</li>
+                    </ul>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">🚗</div>
+                    <h3>Entrega Especializada</h3>
+                    <p><strong>Vehículos refrigerados</strong></p>
+                    <p>Mantenemos la cadena de frío desde nuestro local hasta tu casa</p>
+                    <p>Empaque térmico especial incluido</p>
+                </div>
+                <div class="info-card fade-in">
+                    <div class="info-icon">💳</div>
+                    <h3>Formas de Pago</h3>
+                    <p><strong>Múltiples opciones</strong></p>
+                    <ul style="text-align: left; margin-top: 1rem;">
+                        <li>Efectivo</li>
+                        <li>Tarjetas débito/crédito</li>
+                        <li>Transferencia bancaria</li>
+                        <li>Pago móvil</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; margin-top: 3rem; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <h3 style="color: #ff6b8a; text-align: center; margin-bottom: 1rem;">¿Cómo Funciona Nuestro Servicio?</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">1️⃣</div>
+                        <h4>Elige tus Sabores</h4>
+                        <p>Selecciona de nuestra amplia variedad</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">2️⃣</div>
+                        <h4>Realiza tu Pedido</h4>
+                        <p>Llámanos o escríbenos por WhatsApp</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">3️⃣</div>
+                        <h4>Preparamos tu Helado</h4>
+                        <p>Lo empacamos con el mejor cuidado</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">4️⃣</div>
+                        <h4>¡Disfruta!</h4>
+                        <p>Recibe tu helado fresco en casa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="section">
+        <h2>Lo Que Dicen Nuestros Clientes</h2>
+        <div class="testimonios-container">
+            <div class="testimonio fade-in">
+                <p>¡Increíble! El helado de chocolate belga es simplemente espectacular. La entrega fue súper rápida y llegó perfectamente frío. Definitivamente mi nueva heladería favorita.</p>
+                <div class="cliente">- María González</div>
+            </div>
+            <div class="testimonio fade-in">
+                <p>Pedí para una reunión familiar y todos quedaron encantados. El sabor de fresa artesanal con trozos de fruta real hizo la diferencia. ¡Volveré a pedir pronto!</p>
+                <div class="cliente">- Carlos Martínez</div>
+            </div>
+            <div class="testimonio fade-in">
+                <p>El servicio es excelente. Siempre puntuales y el helado llega en perfectas condiciones. Mi hijo es fanático del mango tropical. ¡Gracias por alegrar nuestros días!</p>
+                <div class="cliente">- Ana Rodríguez</div>
+            </div>
+            <div class="testimonio fade-in">
+                <p>Como amante del dulce de leche, puedo decir que el de ustedes es el mejor que he probado. Cremoso, casero y con ese sabor auténtico que tanto extrañaba.</p>
+                <div class="cliente">- Roberto Silva</div>
+            </div>
+            <div class="testimonio fade-in">
+                <p>La atención al cliente es sobresaliente. Me ayudaron a elegir los sabores perfectos para mi evento y fue todo un éxito. ¡Altamente recomendados!</p>
+                <div class="cliente">- Lucía Herrera</div>
+            </div>
+            <div class="testimonio fade-in">
+                <p>Pedí el combo familiar y fue perfecto para nuestra noche de películas. Los sabores son únicos y la presentación impecable. ¡Una experiencia completa!</p>
+                <div class="cliente">- Diego Morales</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promociones -->
+    <section id="promociones" class="promociones section">
+        <div class="promociones-content">
+            <h2>Promociones y Eventos Especiales</h2>
+            <div class="promo-grid">
+                <div class="promo-card fade-in">
+                    <div class="promo-title">🎉 Combo Familiar</div>
+                    <p><strong>4 helados de 500ml</strong></p>
+                    <p>Elige cualquier combinación de sabores</p>
+                    <p style="font-size: 1.5rem; color: #ffd700; margin: 1rem 0;">$25.99</p>
+                    <p><em>¡Ahorra $8 comprando el combo!</em></p>
+                </div>
+                <div class="promo-card fade-in">
+                    <div class="promo-title">💝 Martes de Parejas</div>
+                    <p><strong>2x1 en helados de 250ml</strong></p>
+                    <p>Todos los martes para enamorados</p>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;">Válido presentando esta promoción</p>
+                </div>
+                <div class="promo-card fade-in">
+                    <div class="promo-title">🎂 Cumpleaños Especial</div>
+                    <p><strong>Torta helada personalizada</strong></p>
+                    <p>Diseño único para tu celebración</p>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;">Reserva con 24h de anticipación</p>
+                </div>
+                <div class="promo-card fade-in">
+                    <div class="promo-title">🌟 Cliente Frecuente</div>
+                    <p><strong>10ma compra GRATIS</strong></p>
+                    <p>Acumula sellos con cada pedido</p>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;">Pregunta por tu tarjeta de fidelidad</p>
+                </div>
+                <div class="promo-card fade-in">
+                    <div class="promo-title">🚚 Envío Gratis</div>
+                    <p><strong>Compras superiores a $15</strong></p>
+                    <p>En toda nuestra zona de cobertura</p>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;">Aplicable todos los días</p>
+                </div>
+                <div class="promo-card fade-in">
+                    <div class="promo-title">🎪 Eventos Corporativos</div>
+                    <p><strong>Descuentos especiales</strong></p>
+                    <p>Para oficinas y empresas</p>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;">Consulta por precios mayoristas</p>
+                </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; margin-top: 3rem; text-align: center;">
+                <h3 style="color: #ffd700; margin-bottom: 1rem;">🗓️ Próximos Eventos</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div>
+                        <h4>Festival de Sabores</h4>
+                        <p>15-17 de Octubre</p>
+                        <p>Degustaciones gratuitas de nuevos sabores</p>
+                    </div>
+                    <div>
+                        <h4>Noche de Helados</h4>
+                        <p>31 de Octubre</p>
+                        <p>Sabores especiales de Halloween</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🍦 Dulce Momento</h3>
+                <p>Los mejores helados artesanales directo a tu puerta. Endulzamos tus momentos especiales desde 2008.</p>
+            </div>
+            <div class="footer-section">
+                <h3>📍 Encuéntranos</h3>
+                <p>Calle del Sabor #123<br>Centro, Ciudad Dulce<br>Tel: (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>🕒 Horarios</h3>
+                <p>Lunes a Viernes: 10:00 - 22:00<br>Sábados y Domingos: 10:00 - 23:00</p>
+            </div>
+        </div>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p>&copy; 2023 Dulce Momento - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/1234567890?text=Hola,%20me%20interesa%20ordenar%20helados" class="whatsapp-float" target="_blank">
+        💬
+    </a>
+
+    <script>
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        });
+
+        // Animaciones al hacer scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Ejecutar al cargar y al hacer scroll
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Cerrar menú móvil si está abierto
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
